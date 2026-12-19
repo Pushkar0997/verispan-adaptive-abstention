@@ -42,7 +42,22 @@ def test_false_confidence_and_ungrounded() -> None:
     assert res["overall_grounded_accuracy"] == 0.0
 
 
+def test_runon_mid_text_abstain_not_counted() -> None:
+    gold = [
+        {"id": "1", "context": "Wustite is FeO.", "is_impossible": False, "gold_answers": ["FeO"]},
+    ]
+    preds = {
+        "1": 'EVIDENCE: "Wustite is FeO."\nANSWER: FeO\n\nQuestion:\nAnother?\nABSTAIN: INSUFFICIENT_EVIDENCE',
+    }
+    res = score_predictions(gold, preds)
+    assert res["abstention_f1"] == 0.0
+    assert res["evidence_grounding_rate"] == 1.0
+    assert res["overall_grounded_accuracy"] == 1.0
+    assert res["runon_continuation_rate"] == 1.0
+
+
 if __name__ == "__main__":
     test_perfect_predictions()
     test_false_confidence_and_ungrounded()
+    test_runon_mid_text_abstain_not_counted()
     print("All score_eval tests passed!")

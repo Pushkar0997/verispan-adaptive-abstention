@@ -1,0 +1,12 @@
+{
+  "n_total": 400,
+  "abstention_precision": 0.8734,
+  "abstention_recall": 0.69,
+  "abstention_f1": 0.7709,
+  "false_confidence_rate": 0.31,
+  "answer_token_f1": 0.5286,
+  "evidence_grounding_rate": 0.44,
+  "overall_grounded_accuracy": 0.48,
+  "base_model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "elapsed_sec": 729.5
+}

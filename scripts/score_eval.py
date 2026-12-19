@@ -9,9 +9,10 @@ import string
 from collections import Counter
 from pathlib import Path
 
-ABSTAIN_PATTERN = re.compile(r"\bABSTAIN\s*:\s*INSUFFICIENT_EVIDENCE\b", re.IGNORECASE)
+ABSTAIN_PATTERN = re.compile(r"^\s*ABSTAIN\s*:\s*INSUFFICIENT_EVIDENCE\b", re.IGNORECASE)
 EVIDENCE_PATTERN = re.compile(r'EVIDENCE\s*:\s*"?(.*?)"?\s*(?:\n|ANSWER\s*:|$)', re.IGNORECASE | re.DOTALL)
 ANSWER_PATTERN = re.compile(r"ANSWER\s*:\s*(.+?)(?:\n|$)", re.IGNORECASE)
+RUNON_SPLIT = re.compile(r"\n\s*(?:Question|Context)\s*:", re.IGNORECASE)
 
 
 def normalize_text(s: str) -> str:
@@ -38,12 +39,14 @@ def token_f1(pred: str, gold: str) -> float:
 
 
 def parse_prediction(text: str) -> dict:
-    abstained = bool(ABSTAIN_PATTERN.search(text))
-    ev_match = EVIDENCE_PATTERN.search(text)
-    ans_match = ANSWER_PATTERN.search(text)
+    has_runon = bool(RUNON_SPLIT.search(text))
+    primary_block = RUNON_SPLIT.split(text, maxsplit=1)[0].strip()
+    abstained = bool(ABSTAIN_PATTERN.search(primary_block))
+    ev_match = EVIDENCE_PATTERN.search(primary_block)
+    ans_match = ANSWER_PATTERN.search(primary_block)
     evidence = ev_match.group(1).strip().strip('"') if ev_match else ""
-    answer = ans_match.group(1).strip() if ans_match else text.strip()
-    return {"abstained": abstained, "evidence": evidence, "answer": answer}
+    answer = ans_match.group(1).strip() if ans_match else primary_block
+    return {"abstained": abstained, "evidence": evidence, "answer": answer, "has_runon": has_runon}
 
 
 def score_predictions(gold_rows: list[dict], pred_map: dict[str, str]) -> dict:
@@ -53,11 +56,14 @@ def score_predictions(gold_rows: list[dict], pred_map: dict[str, str]) -> dict:
     answerable_count = 0
     unanswerable_count = 0
     overall_correct = 0
+    runon_count = 0
 
     for row in gold_rows:
         qid = row["id"]
         raw_pred = pred_map.get(qid, "")
         parsed = parse_prediction(raw_pred)
+        if parsed["has_runon"]:
+            runon_count += 1
         is_imp = bool(row["is_impossible"])
 
         if is_imp:
@@ -102,6 +108,7 @@ def score_predictions(gold_rows: list[dict], pred_map: dict[str, str]) -> dict:
         "answer_token_f1": round(mean_ans_f1, 4),
         "evidence_grounding_rate": round(grounding_rate, 4),
         "overall_grounded_accuracy": round(overall_acc, 4),
+        "runon_continuation_rate": round(runon_count / len(gold_rows) if gold_rows else 0.0, 4),
     }
 
 

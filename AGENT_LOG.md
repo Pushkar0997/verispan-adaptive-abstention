@@ -28,3 +28,12 @@
 - Pushkar confirmed proceeding with the highest-value track: **Option A — Evidence-Grounded Abstention & Claim-Verification Model**.
 - Locked `BRIEF.md` and `EXPERIMENTS.md` to Option A (`Abstention F1`, `Evidence-Span Token F1`, `False-Confidence Rate`).
 - Launching read-only browser inspection of `https://adaptionlabs.ai/app` to map available base models, Forge/Blueprint/AutoScientist input formats, credit costs, and weight export flow.
+
+## 2026-12-19 07:25 IST (01:55 UTC) — Kaggle Baseline Running + Adaption Data Diagnosis Verified
+- Exact Kaggle handle confirmed: **`pushkarkumar0997`** (refreshed quota: 30h GPU / 20h TPU).
+- Launched Kaggle GPU baseline eval (`EXP-001`): `pushkarkumar0997/verispan-baseline-eval-mistral-7b-instruct-v0-2` (kernel `153198118`, status `RUNNING`).
+- Verified Adaption Adaptive Data upload (`adaption_train_1500.csv`, dataset `93ae021b-63ac-4160-8a88-dca0e1539406`):
+  - Data Diagnosis: `reading_comprehension_abstain`, 1,500 rows, avg prompt `113.1 words`, avg completion `18.8 words`, quality **Grade C (6/10, 7.5th percentile)**.
+  - Recipes enabled: `Prompt Deduplication`, `House Special`, `Hallucination mitigation` + custom **Blueprint** enforcing strict verbatim `EVIDENCE:`/`ANSWER:` or `ABSTAIN: INSUFFICIENT_EVIDENCE`/`REASON:`.
+  - Cost verified from screenshot: **`15 Credits`** (`2,500` current balance -> `2,485` remaining).
+- Launching the 15-credit Adaptive Data job now.
