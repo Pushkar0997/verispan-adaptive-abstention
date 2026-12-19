@@ -265,9 +265,11 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    sq_ids = json.loads((ROOT / "eval" / "eval_ids_400.json").read_text(encoding="utf-8"))
-    sf_raw = [json.loads(l) for l in (ROOT / "data" / "scifact_ood_200.jsonl").open("r", encoding="utf-8") if l.strip()]
-    sf_ids = [(r["id"], r["doc_id"], bool(r["is_impossible"])) for r in sf_raw]
+    sq_ids = json.loads((ROOT / "eval" / "eval_ids_400.json").read_text(encoding="utf-8")) if args.squad else []
+    sf_ids = []
+    if args.scifact:
+        sf_raw = [json.loads(l) for l in (ROOT / "data" / "scifact_ood_200.jsonl").open("r", encoding="utf-8") if l.strip()]
+        sf_ids = [(r["id"], r["doc_id"], bool(r["is_impossible"])) for r in sf_raw]
 
     src = (
         TEMPLATE.replace("__RUN_LABEL__", repr(args.run_label))
