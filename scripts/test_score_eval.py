@@ -56,8 +56,24 @@ def test_runon_mid_text_abstain_not_counted() -> None:
     assert res["runon_continuation_rate"] == 1.0
 
 
+def test_think_tag_stripped() -> None:
+    gold = [
+        {"id": "1", "context": "Wustite is FeO.", "is_impossible": False, "gold_answers": ["FeO"]},
+        {"id": "2", "context": "Berlin is in Germany.", "is_impossible": True, "gold_answers": []},
+    ]
+    preds = {
+        "1": '<think>\n\n</think>\n\nEVIDENCE: "Wustite is FeO."\nANSWER: FeO',
+        "2": "<think></think>\nABSTAIN: INSUFFICIENT_EVIDENCE\nREASON: Missing.",
+    }
+    res = score_predictions(gold, preds)
+    assert res["abstention_f1"] == 1.0
+    assert res["evidence_grounding_rate"] == 1.0
+    assert res["overall_grounded_accuracy"] == 1.0
+
+
 if __name__ == "__main__":
     test_perfect_predictions()
     test_false_confidence_and_ungrounded()
     test_runon_mid_text_abstain_not_counted()
+    test_think_tag_stripped()
     print("All score_eval tests passed!")

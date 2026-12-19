@@ -1,4 +1,5 @@
 data/raw/
+artifacts/
 __pycache__/
 *.pyc
 *.tgz

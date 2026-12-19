@@ -1,0 +1,28 @@
+{
+  "run_label": "exp002_qwen_base",
+  "base_model": "Qwen/Qwen3-4B-Base",
+  "adapter_repo": "none",
+  "squad_v2": {
+    "n_total": 400,
+    "abstention_precision": 0.0,
+    "abstention_recall": 0.0,
+    "abstention_f1": 0.0,
+    "false_confidence_rate": 1.0,
+    "answer_token_f1": 0.0157,
+    "evidence_grounding_rate": 0.03,
+    "overall_grounded_accuracy": 0.0075,
+    "runon_continuation_rate": 0.98,
+    "elapsed_sec": 883.1
+  },
+  "scifact_ood": {
+    "n_total": 200,
+    "abstention_precision": 0.0,
+    "abstention_recall": 0.0,
+    "abstention_f1": 0.0,
+    "false_confidence_rate": 1.0,
+    "support_evidence_grounding_rate": 0.32,
+    "gold_sentence_hit_rate": 0.18,
+    "runon_continuation_rate": 0.555,
+    "elapsed_sec": 549.8
+  }
+}

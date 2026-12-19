@@ -38,5 +38,5 @@
 - **M0 (Setup & Track Lock):** Initialize `adaptive-intelligence-challenge/`, confirm Option A scope & dataset, lock baseline eval script locally (`<2 min` smoke check).
 - **M1 (Unadapted Baseline):** Run base model evaluation on held-out test slice (Kaggle GPU) and record `EXP-001` in `EXPERIMENTS.md`.
 - **M2 (Adaption Data + AutoScientist):** Build dataset via **Forge** + **Blueprint**, co-optimize via **AutoScientist**, and generate **Visualize** row-linked insights.
-- **M3 (Adapted Eval & Packaging):** Evaluate adapted open-weight model on the exact same held-out slice (`EXP-002+`), export weights + model card to **Hugging Face** (`Pushkar0997`) and **Kaggle** (`pushkar0997`), and push reproducible eval repo to **GitHub** (`Pushkar0997/`).
-- **M4 (Human Approval & Submission):** Present complete package (idea summary, HF link, Kaggle link, GitHub repo, benchmark table) for explicit approval before clicking final Submit on HackCulture before `2026-12-17 11:59 IST` freeze.
+- **M3 (Adapted Eval & Packaging):** Evaluate adapted open-weight model on the exact same held-out slice (`EXP-002+`), export weights + model card to **Hugging Face** (`PushkarKumar`) and **Kaggle** (`pushkarkumar0997`), and push reproducible eval repo to **GitHub** (`Pushkar0997/verispan-adaptive-abstention`).
+- **M4 (Human Approval & Submission):** Present complete package (idea summary, HF link, Kaggle link, GitHub repo, LinkedIn post, benchmark table) for explicit approval before clicking final Submit on HackCulture before `2026-12-19 23:59 IST` hard cutoff.

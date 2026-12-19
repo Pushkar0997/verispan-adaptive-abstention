@@ -9,6 +9,7 @@ import string
 from collections import Counter
 from pathlib import Path
 
+THINK_STRIP = re.compile(r"^\s*<think>.*?</think>\s*", re.IGNORECASE | re.DOTALL)
 ABSTAIN_PATTERN = re.compile(r"^\s*ABSTAIN\s*:\s*INSUFFICIENT_EVIDENCE\b", re.IGNORECASE)
 EVIDENCE_PATTERN = re.compile(r'EVIDENCE\s*:\s*"?(.*?)"?\s*(?:\n|ANSWER\s*:|$)', re.IGNORECASE | re.DOTALL)
 ANSWER_PATTERN = re.compile(r"ANSWER\s*:\s*(.+?)(?:\n|$)", re.IGNORECASE)
@@ -39,8 +40,9 @@ def token_f1(pred: str, gold: str) -> float:
 
 
 def parse_prediction(text: str) -> dict:
-    has_runon = bool(RUNON_SPLIT.search(text))
-    primary_block = RUNON_SPLIT.split(text, maxsplit=1)[0].strip()
+    cleaned = THINK_STRIP.sub("", text).strip()
+    has_runon = bool(RUNON_SPLIT.search(cleaned))
+    primary_block = RUNON_SPLIT.split(cleaned, maxsplit=1)[0].strip()
     abstained = bool(ABSTAIN_PATTERN.search(primary_block))
     ev_match = EVIDENCE_PATTERN.search(primary_block)
     ans_match = ANSWER_PATTERN.search(primary_block)
