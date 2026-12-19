@@ -47,13 +47,12 @@ def load_model(base_model: str, adapter_path: str | None):
     return model, tokenizer
 
 
-def generate_batch(model, tokenizer, rows: list[dict], max_new_tokens: int = 128) -> list[str]:
+def generate_batch(model, tokenizer, rows: list[dict], max_new_tokens: int = 160) -> list[str]:
     prompts = []
     for r in rows:
         user_msg = format_user_prompt(r["context"], r["question"])
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_msg},
+            {"role": "user", "content": SYSTEM_PROMPT + "\n\n" + user_msg},
         ]
         try:
             text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
