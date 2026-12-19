@@ -35,7 +35,7 @@ def main() -> None:
         commit_message="Upload VeriSpan-Qwen3-4B LoRA adapter and verified model card",
     )
     if args.public:
-        api.update_repo_visibility(repo_id=args.repo_id, repo_type="model", private=False)
+        api.update_repo_settings(repo_id=args.repo_id, repo_type="model", private=False)
     print(f"Uploaded cleanly to https://huggingface.co/{args.repo_id} (private={not args.public})")
 
 
