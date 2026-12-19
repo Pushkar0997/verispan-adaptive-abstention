@@ -1,0 +1,16 @@
+{
+  "run_label": "exp001_ood",
+  "base_model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "adapter_repo": "none",
+  "scifact_ood": {
+    "n_total": 200,
+    "abstention_precision": 0.8411,
+    "abstention_recall": 0.9,
+    "abstention_f1": 0.8696,
+    "false_confidence_rate": 0.1,
+    "support_evidence_grounding_rate": 0.32,
+    "gold_sentence_hit_rate": 0.21,
+    "runon_continuation_rate": 0.005,
+    "elapsed_sec": 654.8
+  }
+}
